@@ -1,0 +1,4 @@
+Name = "Aftertone Download Observer"
+Description = "Reports completed files to an explicitly configured local Aftertone inbox."
+Version = "1.0"
+Authors = ["Aftertone contributors"]

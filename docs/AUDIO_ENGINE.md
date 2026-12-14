@@ -1,0 +1,11 @@
+# Audio engine
+
+Symphonia decodes local FLAC, WAV and MP3 through the Rodio decoder adapter. Decoder features include ALAC, AAC and Vorbis. WAV support covers the decoder’s supported PCM variants. Opus playback is unavailable. Output uses CPAL with a single producer and consumer. The producer decodes, converts channels or rates as needed, and prebuffers PCM in a 200 ms ring. There is no filesystem access, decoding, allocation or blocking synchronization in the audio callback. The worker publishes playback snapshots independently of the frontend.
+
+Standard mode uses the OS device format and permits software volume. Direct mode requests the source sample rate when available and bypasses software volume. It uses the system host’s supported stream formats. Exclusive mode and bit-perfect verification are unavailable. The signal inspector reports the requested rate, opened device format, decoder, channel count, source metadata, resampling and host-reported latency where available. Resampling uses Rodio’s rate converter. Audiophile-grade filter benchmarking remains future work.
+
+The prototype transition uses original audio encoded from the same master. The FLAC copy is throttled and decoded for verification. Three windows are compared by normalized waveform cross-correlation with a bounded offset. Ambiguous candidates, changing offsets and materially different durations are rejected. The incoming decoder seeks against the producer timeline and fades over 25 ms in the same PCM output stream. Device latency is subtracted from the UI position. The PCM timeline is shared across both sources. Native seek accuracy depends on the codec and container.
+
+The player checks a unique playback session before applying a completion. A rejected or stale handoff leaves the completed FLAC available for explicit playback. The crossfade path is limited to the authorized developer fixture. It does not process protected player output.
+
+Local source completion advances the queue. Repeat track and repeat queue are supported. Source changes reopen the stream, so gapless queue transitions are unavailable. On callback device errors, the engine attempts to reopen with the default output once. Physical device disconnection requires separate validation.

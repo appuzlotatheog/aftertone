@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "project": {
+    "name": "aftertone",
+    "productType": "Desktop music client",
+    "stack": [
+      "Tauri",
+      "React",
+      "TypeScript",
+      "CSS"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/styles.css"
+    ],
+    "components": [
+      "src/components.tsx",
+      "src/player.tsx"
+    ],
+    "assets": [],
+    "instructions": [
+      "docs/UI_DESIGN_SYSTEM.md"
+    ]
+  },
+  "design": {
+    "colorMode": "dark and light",
+    "colors": {},
+    "typography": {
+      "primary": "Inter Variable"
+    },
+    "spacing": {
+      "unit": 8
+    },
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "editorial"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [],
+  "evidence": [],
+  "generatedAt": "2026-12-14T10:40:07.347Z"
+}

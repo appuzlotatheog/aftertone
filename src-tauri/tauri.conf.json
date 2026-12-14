@@ -1,0 +1,36 @@
+{
+  "productName": "Aftertone",
+  "version": "0.1.0",
+  "identifier": "local.aftertone.music",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Aftertone",
+        "width": 1320,
+        "height": 850,
+        "minWidth": 640,
+        "minHeight": 540
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://audius.co https://*.audius.co https://*.audius.foundation https://*.figment.io https://*.audiusindex.org https://v.monophonic.digital https://*.open-audio-validator.com https://*.theblueprint.xyz https://audius-nodes.com; font-src 'self'; connect-src ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico",
+      "icons/icon.icns"
+    ]
+  }
+}
